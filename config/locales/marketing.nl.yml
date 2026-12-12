@@ -33,7 +33,7 @@ nl:
       beta_version: Versie %{version} · Bèta
     home:
       title: "LawRelay — zittingsvervanging en juridische opdrachten"
-      og_description: "Vind een confrater voor een zitting of juridische opdracht."
+      og_description: "Zoekt u een advocaat voor een zittingsvervanging in België? Vind een confrater, besteed juridisch werk uit of reageer zelf op een opdracht via LawRelay."
       social_preview:
         alt: "LawRelay — zittingsvervanging en juridische opdrachten"
       hero:
@@ -96,10 +96,10 @@ nl:
         items:
           "0":
             question: Voor wie is LawRelay?
-            answer: "Voor advocaten die vervanging zoeken, werk uitbesteden of opdrachten opnemen."
+            answer: "LawRelay brengt advocaten in België samen. U kunt een zitting laten waarnemen, juridisch werk uitbesteden of zelf een opdracht van een confrater opnemen."
           "1":
             question: Hoe kies ik een confrater?
-            answer: "Vergelijk ervaring, beschikbaarheid en tarief."
+            answer: "Vergelijk de ervaring, beschikbaarheid en het ereloon van de kandidaten. Kijk bij een zittingsvervanging ook na of de verplaatsing inbegrepen is."
           "2":
             question: Kan ik een eigen tarief voorstellen?
             answer: "Ja. Vermeld een richttarief of doe een voorstel."

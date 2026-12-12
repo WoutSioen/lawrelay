@@ -15,40 +15,40 @@ nl:
       register: "Account aanmaken"
       sign_in: "Aanmelden"
     court_cover:
-      meta_title: "Zittingsvervanging tussen advocaten — LawRelay"
-      meta_description: "Zoek een confrater voor een zittingsvervanging. Vergelijk profielen, erelonen en verplaatsingsafspraken en maak onderling afspraken via LawRelay."
-      heading: "Een zittingsvervanging regelen"
+      meta_title: "Zittingsvervanging in België voor advocaten — LawRelay"
+      meta_description: "Laat een zitting waarnemen door een confrater. Vermeld de rechtbank en het tijdstip, vergelijk erelonen en verplaatsingskosten en kies uw vervanger."
+      heading: "Een vervanger voor uw zitting vinden"
       example:
         title: "Verzoek om uitstel"
-        description: "Zitting in Antwerpen, maandag om 10:00. Stukken en conclusies zijn al neergelegd."
-        reply: "Beschikbaar voor de zitting. Vast ereloon, inclusief verplaatsing."
-      introduction: "Kunt u een zitting niet zelf waarnemen? Via LawRelay plaatst u een opdracht waarop een confrater kan reageren. U kiest zelf aan wie u de vervanging toevertrouwt."
+        description: "Familierechtbank Antwerpen, afdeling Antwerpen, maandag om 10 uur. Graag uitstel vragen en de nieuwe datum doorgeven. Stukken en conclusies zijn al neergelegd."
+        reply: "Ik kan de zitting waarnemen en bezorg u meteen nadien de nieuwe datum. Mijn vaste ereloon omvat de verplaatsing."
+      introduction: "Hebt u twee zittingen op hetzelfde uur? Via LawRelay zoekt u een confrater voor een zittingsvervanging in België. Geef aan of u uitstel wilt laten vragen, de zaak wilt laten inleiden of een pleiter zoekt."
       sections:
         request:
-          heading: "Beschrijf wat nodig is"
-          body: "Vermeld de rechtbank, datum, het uur en de praktische instructies. Geef aan welk optreden u verwacht en of stukken of conclusies al zijn neergelegd. Een richtprijs is optioneel."
+          heading: "Wat vermeldt u in de opdracht?"
+          body: "Vermeld de rechtbank, de afdeling, de datum en het uur. Geef aan hoelang de zitting vermoedelijk duurt en of de stukken en conclusies al zijn neergelegd. U kunt een richttarief opgeven."
         choose:
           heading: "Vergelijk de reacties"
-          body: "Bekijk het profiel, het voorgestelde ereloon en de verplaatsingsvoorwaarden. Waar beschikbaar ziet u een schatting van de reisafstand en reistijd. Verplaatsingskosten kunnen inbegrepen zijn of afzonderlijk worden opgegeven."
+          body: "Vergelijk de profielen en erelonen. Is de verplaatsing inbegrepen of rekent de confrater een vast bedrag of een kilometervergoeding aan? Waar mogelijk ziet u ook de geschatte afstand en reistijd."
         agree:
           heading: "Maak onderling afspraken"
-          body: "Bevestig uw keuze en spreek het ereloon af met uw confrater. Facturatie regelt u onderling. Vermeld geen vertrouwelijke dossiergegevens in de opdracht; deel die pas na akkoord en enkel met de gekozen confrater."
+          body: "Spreek af hoe uw vervanger u na de zitting informeert. Regel de facturatie onderling. Laat cliëntnamen en vertrouwelijke gegevens uit de opdracht. Deel de nodige stukken pas na akkoord met de gekozen confrater."
     legal_assignments:
-      meta_title: "Juridische opdrachten uitbesteden — LawRelay"
-      meta_description: "Besteed juridisch werk uit aan een confrater. Beschrijf de opdracht, omvang en termijn, vergelijk reacties en maak rechtstreeks afspraken via LawRelay."
-      heading: "Juridisch werk uitbesteden"
+      meta_title: "Juridische opdrachten tussen advocaten — LawRelay"
+      meta_description: "Zoek een confrater voor rechtspraakonderzoek, een juridisch advies of ontwerpconclusies. Vergelijk voorstellen of reageer zelf op een juridische opdracht."
+      heading: "Juridisch werk uitbesteden aan een confrater"
       example:
         title: "Onderzoek naar verjaring"
-        description: "Kort schriftelijk advies in het Nederlands, uiterlijk vrijdag."
-        reply: "Ik kan het advies donderdag bezorgen. Ereloon per uur."
-      introduction: "Zoekt u een confrater voor juridisch werk? Plaats een afgebakende opdracht op LawRelay, bijvoorbeeld voor onderzoek, advies, een overeenkomst of conclusies. U kunt ook zelf reageren op opdrachten."
+        description: "Graag tegen vrijdagmiddag een Nederlandstalige nota van twee pagina’s over de stuiting van de verjaring, met recente rechtspraak."
+        reply: "Ik kan u de nota donderdag bezorgen. Ik reken per uur en schat het werk op drie uur."
+      introduction: "Wilt u een overeenkomst laten nakijken of ontwerpconclusies laten opstellen? Op LawRelay kunt u een deel van het werk aan een andere advocaat toevertrouwen. U kunt ook zelf reageren op juridische opdrachten van confraters in België."
       sections:
         request:
           heading: "Baken de opdracht af"
-          body: "Beschrijf het gevraagde werk, de omvang en de termijn. Vermeld de relevante taal en het rechtsdomein, zodat uw confrater de opdracht kan beoordelen. U kunt een richtprijs opgeven; dat is niet verplicht."
+          body: "Vermeld het rechtsdomein, de taal en de uiterste datum. Verwacht u een lijst met relevante arresten of een advies met een analyse van die rechtspraak? Geef ook de gewenste omvang aan."
         choose:
           heading: "Beoordeel de voorstellen"
-          body: "Vergelijk het professionele profiel, de reactie en het voorgestelde ereloon. Kies de confrater met wie u wilt samenwerken. Maak duidelijke afspraken over het te leveren werk en de uitvoering."
+          body: "Vergelijk ervaring, beschikbaarheid en ereloon. Bij een uurtarief helpt een raming van het aantal uren om het voorstel te vergelijken met een vast ereloon."
         agree:
           heading: "Werk de afspraken uit"
           body: "Erelonen en facturatie regelt u onderling. Neem geen cliëntnamen of vertrouwelijke dossiergegevens op in de opdracht. Deel de nodige stukken pas na akkoord en enkel met de gekozen confrater."

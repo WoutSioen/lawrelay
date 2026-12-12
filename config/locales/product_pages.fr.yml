@@ -15,40 +15,40 @@ fr:
       register: "Créer un compte"
       sign_in: "Se connecter"
     court_cover:
-      meta_title: "Remplacement à l’audience entre avocats — LawRelay"
-      meta_description: "Trouvez un confrère pour vous remplacer à l’audience. Comparez les profils, les honoraires et les modalités de déplacement sur LawRelay."
-      heading: "Organiser un remplacement à l’audience"
+      meta_title: "Remplacement à l’audience en Belgique — LawRelay"
+      meta_description: "Trouvez un confrère pour demander une remise, introduire une affaire ou plaider à votre place. Comparez les honoraires et les frais de déplacement."
+      heading: "Trouver un avocat pour vous remplacer à l’audience"
       example:
         title: "Demande de remise"
-        description: "Audience à Anvers, lundi à 10 h. Pièces et conclusions déjà déposées."
-        reply: "Disponible pour l’audience. Honoraires forfaitaires, déplacement compris."
-      introduction: "Vous ne pouvez pas assister à une audience ? Publiez une mission sur LawRelay et recevez les propositions de confrères. Vous choisissez vous-même à qui confier le remplacement."
+        description: "Tribunal de la famille de Namur, division Namur, lundi à 10 h. Merci de solliciter une remise et de me communiquer la nouvelle date. Pièces et conclusions déjà déposées."
+        reply: "Je suis disponible et vous transmettrai la nouvelle date dès la fin de l’audience. Mon forfait inclut le déplacement."
+      introduction: "Deux audiences à la même heure ? Sur LawRelay, trouvez un confrère pour assurer votre remplacement à l’audience en Belgique. Précisez s’il faut demander une remise, introduire l’affaire ou plaider."
       sections:
         request:
-          heading: "Précisez votre demande"
-          body: "Indiquez le tribunal, la date, l’heure et les instructions pratiques. Précisez l’intervention attendue et si les pièces ou conclusions ont déjà été déposées. Un montant indicatif est facultatif."
+          heading: "Que préciser dans votre demande ?"
+          body: "Indiquez le tribunal, la division, la date, l’heure et la durée prévue. Précisez si les pièces et conclusions ont déjà été déposées. Vous pouvez proposer un montant indicatif."
         choose:
           heading: "Comparez les propositions"
-          body: "Consultez le profil, les honoraires proposés et les modalités de déplacement. Lorsqu’elle est disponible, une estimation indique la distance et la durée du trajet. Les frais de déplacement peuvent être inclus ou précisés séparément."
+          body: "Consultez les profils et les honoraires. Le déplacement est-il compris, facturé au forfait ou au kilomètre ? Si possible, LawRelay indique la distance et la durée estimées du trajet."
         agree:
           heading: "Convenez des modalités"
-          body: "Confirmez votre choix et convenez des honoraires avec votre confrère. Réglez la facturation entre vous. Ne publiez aucune information confidentielle du dossier ; transmettez-la uniquement au confrère choisi, après accord."
+          body: "Convenez du compte rendu et de la facturation. Ne publiez ni nom de client ni information confidentielle. Après accord, transmettez les pièces nécessaires au seul confrère choisi."
     legal_assignments:
       meta_title: "Missions juridiques entre avocats — LawRelay"
-      meta_description: "Confiez une mission juridique à un confrère. Précisez le travail, son étendue et le délai, puis comparez les propositions reçues sur LawRelay."
-      heading: "Confier une mission juridique"
+      meta_description: "Confiez une recherche de jurisprudence, un avis ou un projet de conclusions à un confrère. Comparez les propositions ou répondez vous-même à une mission."
+      heading: "Confier une mission juridique à un confrère"
       example:
         title: "Recherche sur la prescription"
-        description: "Bref avis écrit en néerlandais, pour vendredi."
-        reply: "Je peux remettre l’avis jeudi. Honoraires horaires."
-      introduction: "Vous recherchez un confrère pour un travail juridique ? Publiez une mission délimitée sur LawRelay : recherche, avis, contrat ou conclusions, par exemple. Vous pouvez également répondre aux missions publiées."
+        description: "Je souhaite recevoir pour vendredi midi une note de deux pages en français sur l’interruption de la prescription, avec la jurisprudence récente."
+        reply: "Je peux vous remettre la note jeudi. Je facture à l’heure et j’estime le travail à trois heures."
+      introduction: "Besoin de faire relire un contrat ou de préparer un projet de conclusions ? LawRelay permet aux avocats en Belgique de confier une partie d’un dossier à un confrère ou de proposer leurs services."
       sections:
         request:
           heading: "Définissez le travail"
-          body: "Décrivez le résultat attendu, l’étendue du travail et le délai. Indiquez la langue et la matière concernées afin que votre confrère puisse évaluer la mission. Vous pouvez proposer un montant indicatif, sans obligation."
+          body: "Précisez la matière, la langue et le délai. Souhaitez-vous une liste de décisions pertinentes ou un avis qui analyse cette jurisprudence ? Indiquez aussi la longueur souhaitée."
         choose:
           heading: "Examinez les propositions"
-          body: "Comparez le profil professionnel, la réponse et les honoraires proposés. Choisissez le confrère avec lequel vous souhaitez travailler. Convenez clairement du travail à remettre et des modalités d’exécution."
+          body: "Comparez l’expérience, les disponibilités et les honoraires. Si un confrère facture à l’heure, demandez une estimation du temps nécessaire pour comparer son offre à un forfait."
         agree:
           heading: "Finalisez votre accord"
           body: "Réglez les honoraires et la facturation entre vous. Ne publiez aucun nom de client ni information confidentielle du dossier. Transmettez les pièces nécessaires uniquement au confrère choisi, après accord."

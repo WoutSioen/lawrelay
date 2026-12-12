@@ -32,8 +32,8 @@ fr:
       app_version: Version %{version}
       beta_version: Version %{version} · Bêta
     home:
-      title: "LawRelay — remplacements et missions juridiques"
-      og_description: "Trouvez un confrère pour une audience ou une mission juridique."
+      title: "LawRelay — remplacements à l’audience et missions juridiques"
+      og_description: "Vous cherchez un avocat pour vous remplacer à l’audience en Belgique ? Trouvez un confrère ou proposez vos services pour une mission juridique sur LawRelay."
       social_preview:
         alt: "LawRelay — remplacements et missions juridiques"
       hero:
@@ -96,10 +96,10 @@ fr:
         items:
           "0":
             question: À qui s'adresse LawRelay ?
-            answer: "Aux avocats qui cherchent un remplaçant, confient du travail ou acceptent des missions."
+            answer: "LawRelay met en relation les avocats en Belgique. Vous pouvez vous faire remplacer à l’audience, confier une mission juridique à un confrère ou répondre à sa demande."
           "1":
             question: Comment choisir un confrère ?
-            answer: "Comparez l’expérience, les disponibilités et le tarif."
+            answer: "Comparez l’expérience, les disponibilités et les honoraires des confrères. Pour une audience, vérifiez aussi si les frais de déplacement sont compris."
           "2":
             question: Puis-je proposer mon propre tarif ?
             answer: "Oui. Indiquez un tarif ou faites une proposition."
