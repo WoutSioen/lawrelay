@@ -29,12 +29,16 @@ class Proposal < ApplicationRecord
 
   # A firm administrator can also close work. Only the original poster's
   # confirmation counts towards the selected lawyer's experience.
-  def self.completed_assignment_counts(user_ids, at: Time.current)
+  def self.confirmed_completions(at: Time.current)
     joins(assignment: :audit_events)
-      .where(user_id: user_ids.compact, status: "accepted")
+      .where(status: "accepted")
       .where(assignments: { status: "completed", closed_at: (at - 12.months)..at })
       .where(audit_events: { action: "assignment.completed" })
       .where("audit_events.actor_user_id = assignments.creator_user_id")
+  end
+
+  def self.completed_assignment_counts(user_ids, at: Time.current)
+    confirmed_completions(at:).where(user_id: user_ids.compact)
       .group(:user_id).distinct.count(:assignment_id)
   end
 

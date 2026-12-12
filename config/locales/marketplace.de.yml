@@ -191,6 +191,8 @@ de:
       new_proposals_hint: "in Ihrer Demo-Übersicht"
       next_hearing: "Nächster Termin"
       completed_by_you: "Von Ihnen erledigte Aufträge"
+      completed_on: "Abgeschlossen am %{date}"
+      no_completed_assignments: "Ein Ihnen erteilter Auftrag erscheint hier, sobald der ursprüngliche Auftraggeber ihn als abgeschlossen markiert."
       next_hearing_hint: "aus Ihren Aufträgen"
       your_assignments: "Ihre Aufträge"
       recent_posts: "Ihre Aufträge"

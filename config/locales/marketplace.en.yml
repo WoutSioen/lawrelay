@@ -191,6 +191,8 @@ en:
       new_proposals_hint: "in your demo overview"
       next_hearing: "Next hearing"
       completed_by_you: "Assignments you completed"
+      completed_on: "Completed on %{date}"
+      no_completed_assignments: "An assignment awarded to you appears here once the person who posted it marks it complete."
       next_hearing_hint: "from your assignments"
       your_assignments: "Your assignments"
       recent_posts: "Your assignments"

@@ -9,6 +9,92 @@
   overflow-wrap: anywhere;
 }
 
+.summary-card__value,
+.completed-history__period {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.summary-card__value {
+  justify-content: space-between;
+}
+
+.summary-card__value span,
+.completed-history__arrow {
+  color: var(--coral-deep);
+  font-size: 1.25rem;
+}
+
+.summary-card--completed:is(:hover, :focus-visible),
+.completed-history__item:is(:hover, :focus-visible) {
+  background: #eff6f0;
+  border-color: var(--ink);
+}
+
+.completed-history {
+  max-width: 960px;
+}
+
+.completed-history h1 {
+  margin: 1.25rem 0 .75rem;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  overflow-wrap: anywhere;
+}
+
+.completed-history__period {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+}
+
+.completed-history__period strong {
+  padding: .1rem .6rem;
+  border-radius: 2rem;
+  background: var(--mint);
+  color: var(--ink);
+  font-size: .85rem;
+}
+
+.completed-history__list,
+.completed-history__empty {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.completed-history__list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.completed-history__item,
+.completed-history__empty {
+  padding: 1.2rem;
+  overflow-wrap: anywhere;
+}
+
+.completed-history__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: .3rem 1rem;
+  border-radius: 12px;
+  color: var(--ink);
+}
+
+.completed-history__details {
+  display: grid;
+  gap: .15rem;
+}
+
+.completed-history__details span,
+.completed-history__item time {
+  color: var(--muted);
+  font-size: .85rem;
+}
+
 @media (max-width: 960px) {
   .dashboard-summary--activity {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -45,6 +131,16 @@
 }
 
 @media (max-width: 600px) {
+  .completed-history__item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 1rem;
+  }
+
+  .completed-history__arrow {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
   .proposal-preview {
     grid-template-columns: 30px minmax(0, 1fr);
     align-items: start;

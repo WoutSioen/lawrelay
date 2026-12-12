@@ -64,6 +64,7 @@ Rails.application.routes.draw do
     get "billing/return", to: "billing#return", as: :billing_return
 
     get "dashboard", to: "dashboard#index", as: :dashboard
+    get "dashboard/completed-assignments", to: "dashboard#completed_assignments", as: :completed_assignments
     resources :notifications, only: %i[index show update] do
       collection do
         patch :mark_all

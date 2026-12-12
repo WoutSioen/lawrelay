@@ -1,0 +1,38 @@
+<% content_for :title, "#{t("marketplace.dashboard.completed_by_you")} — LawRelay" %>
+<div class="dashboard-page shell completed-history">
+  <%= link_to dashboard_path, class: "text-link" do %>
+    <span aria-hidden="true">←</span> <%= t("notification_center.back") %>
+  <% end %>
+  <h1><%= t("marketplace.dashboard.completed_by_you") %></h1>
+  <p class="completed-history__period">
+    <%= t("proposal_details.completion_period") %>
+    <strong><%= @completed_assignment_count %></strong>
+  </p>
+
+  <% if @completed_assignments.any? %>
+    <ul class="completed-history__list">
+      <% @completed_assignments.each do |assignment| %>
+        <% completed_on = assignment.closed_at.in_time_zone("Europe/Brussels").to_date %>
+        <li>
+          <%= link_to assignment_path(assignment), class: "completed-history__item" do %>
+            <span class="completed-history__details">
+              <strong><%= assignment.title %></strong>
+              <span><%= t("marketplace.kinds.#{assignment.kind}") %> · <%= assignment.court_replacement? ? assignment_hearing_details(assignment)[:court] : practice_area_label(assignment.practice_area) %></span>
+            </span>
+            <time datetime="<%= completed_on.iso8601 %>"><%= t("marketplace.dashboard.completed_on", date: l(completed_on, format: "%d/%m/%Y")) %></time>
+            <span class="completed-history__arrow" aria-hidden="true">→</span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+    <% if @total_pages > 1 %>
+      <nav class="notification-center-pagination" aria-label="<%= t("marketplace.dashboard.completed_by_you") %>">
+        <% if @page > 1 %><%= link_to t("notification_center.previous"), completed_assignments_path(page: @page - 1), rel: "prev", class: "text-link" %><% end %>
+        <span><%= t("notification_center.page", current: @page, total: @total_pages) %></span>
+        <% if @page < @total_pages %><%= link_to t("notification_center.next"), completed_assignments_path(page: @page + 1), rel: "next", class: "text-link" %><% end %>
+      </nav>
+    <% end %>
+  <% else %>
+    <p class="completed-history__empty"><%= t("marketplace.dashboard.no_completed_assignments") %></p>
+  <% end %>
+</div>

@@ -191,6 +191,8 @@ nl:
       new_proposals_hint: "in uw demo-overzicht"
       next_hearing: "Volgende zitting"
       completed_by_you: "Door u uitgevoerde opdrachten"
+      completed_on: "Voltooid op %{date}"
+      no_completed_assignments: "Een aan u toegewezen opdracht verschijnt hier zodra de oorspronkelijke opdrachtgever ze als voltooid markeert."
       next_hearing_hint: "volgens uw opdrachten"
       your_assignments: "Uw opdrachten"
       recent_posts: "Uw opdrachten"

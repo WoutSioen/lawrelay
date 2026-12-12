@@ -191,6 +191,8 @@ fr:
       new_proposals_hint: "dans votre aperçu de démonstration"
       next_hearing: "Prochaine audience"
       completed_by_you: "Missions que vous avez réalisées"
+      completed_on: "Terminée le %{date}"
+      no_completed_assignments: "Une mission qui vous a été attribuée apparaît ici dès que la personne qui l’a publiée la marque comme terminée."
       next_hearing_hint: "selon vos missions"
       your_assignments: "Vos missions"
       recent_posts: "Vos missions"

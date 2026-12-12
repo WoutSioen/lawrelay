@@ -5,11 +5,11 @@
     <div class="summary-card"><span><%= t("marketplace.dashboard.open_assignments") %></span><strong><%= @open_assignments.size %></strong></div>
     <div class="summary-card"><span><%= t("workflow.ui.your_proposals") %></span><strong><%= @proposal_count %></strong></div>
     <div class="summary-card"><span><%= t("marketplace.dashboard.next_hearing") %></span><strong><%= @next_assignment_at ? l(@next_assignment_at, format: "%d/%m") : "—" %></strong></div>
-    <div class="summary-card summary-card--completed">
+    <%= link_to completed_assignments_path, class: "summary-card summary-card--completed" do %>
       <span><%= t("marketplace.dashboard.completed_by_you") %></span>
-      <strong><%= @completed_assignment_count %></strong>
+      <div class="summary-card__value"><strong><%= @completed_assignment_count %></strong><span aria-hidden="true">→</span></div>
       <small><%= t("proposal_details.completion_period") %></small>
-    </div>
+    <% end %>
   </section>
   <div class="dashboard-grid">
     <section class="dashboard-panel"><div class="panel-heading"><div><h2><%= t("marketplace.dashboard.recent_posts") %></h2></div><%= link_to t("marketplace.dashboard.view_all"), assignments_path, class: "text-link" %></div>
