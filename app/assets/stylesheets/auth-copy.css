@@ -2,3 +2,55 @@
   display: block;
   max-width: 760px;
 }
+
+.password-visibility {
+  position: relative;
+}
+
+.password-visibility input {
+  padding-inline-end: 3.25rem;
+}
+
+.password-visibility input::-ms-reveal {
+  display: none;
+}
+
+.password-visibility__toggle {
+  position: absolute;
+  inset-inline-end: .25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.password-visibility__toggle:is(:hover, :focus-visible) {
+  background: var(--mint);
+}
+
+.password-visibility input[type="password"] + button .password-visibility__slash {
+  display: none;
+}
+
+.assignment-form .session-remember {
+  align-items: center;
+  min-height: 44px;
+  margin-top: .75rem;
+  padding: .5rem 0;
+  background: none;
+  border: 0;
+}
+
+.session-remember input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+}

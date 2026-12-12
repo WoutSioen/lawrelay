@@ -168,7 +168,7 @@ nl:
         current_use:
           heading: "1. Wat vandaag wordt gebruikt"
           paragraphs:
-            - "Noodzakelijke ondertekende sessie- en formulierbeveiligingscookies houden u aangemeld en beschermen formulieren tegen vervalste verzoeken. Een sessie duurt maximaal 30 dagen en eindigt eerder bij afmelding, wachtwoordreset of intrekking van de sessie. Voor een anonieme bezoeker buiten België gebruikt de beveiligingscontrole een ondertekende verificatiecookie gedurende 24 uur en een return-path-cookie gedurende maximaal 10 minuten. De voorkeurcookie voor Statistieken onthoudt uw instelling 180 dagen. Een aparte informatiecookie onthoudt 180 dagen dat u de informatiebanner sloot. Umami zelf gebruikt geen cookies."
+            - "Noodzakelijke ondertekende sessie- en formulierbeveiligingscookies houden u aangemeld en beschermen formulieren tegen vervalste verzoeken. Standaard geldt de aanmeldcookie voor de huidige browsersessie. Als u ‘Aangemeld blijven’ kiest, blijft de cookie maximaal 30 dagen geldig op dit toestel. Afmelding, een wachtwoordreset of intrekking beëindigt de sessie eerder. Voor een anonieme bezoeker buiten België gebruikt de beveiligingscontrole een ondertekende verificatiecookie gedurende 24 uur en een return-path-cookie gedurende maximaal 10 minuten. De voorkeurcookie voor Statistieken onthoudt uw instelling 180 dagen. Een aparte informatiecookie onthoudt 180 dagen dat u de informatiebanner sloot. Umami zelf gebruikt geen cookies."
             - "Een gesloten installatiemelding blijft op dit toestel 30 dagen verborgen."
         no_tracking:
           heading: "2. Analytics op openbare pagina's"

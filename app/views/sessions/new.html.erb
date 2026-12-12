@@ -1,11 +1,15 @@
 <% content_for :title, t("auth.sessions.title") %>
+<% content_for :head do %>
+  <meta name="turbo-cache-control" content="no-cache">
+<% end %>
 <div class="new-assignment shell">
   <div class="new-assignment__intro">
     <h1><%= t("auth.sessions.heading") %></h1>
   </div>
 
   <div class="new-assignment__layout">
-    <%= form_with url: session_path, class: "assignment-form" do |form| %>
+    <%= form_with url: session_path, class: "assignment-form",
+        data: { controller: "password-visibility", action: "submit->password-visibility#hide pagehide@window->password-visibility#hide turbo:before-cache@document->password-visibility#hide" } do |form| %>
       <fieldset class="form-section" aria-label="<%= t("auth.sessions.form_title") %>">
         <div class="field-group">
           <%= form.label :email_address, t("auth.fields.professional_email") %>
@@ -14,8 +18,25 @@
         </div>
         <div class="field-group">
           <%= form.label :password, t("auth.fields.password") %>
-          <%= form.password_field :password, required: true, autocomplete: "current-password", maxlength: 72 %>
+          <div class="password-visibility">
+            <%= form.password_field :password, required: true, autocomplete: "current-password", maxlength: 72,
+                autocapitalize: "none", spellcheck: false, data: { password_visibility_target: "field" } %>
+            <button type="button" class="password-visibility__toggle" hidden aria-controls="password"
+                    aria-label="<%= t("auth.sessions.show_password") %>" data-show-label="<%= t("auth.sessions.show_password") %>"
+                    data-hide-label="<%= t("auth.sessions.hide_password") %>" data-password-visibility-target="toggle"
+                    data-action="password-visibility#toggle">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                <circle cx="12" cy="12" r="3"/>
+                <path class="password-visibility__slash" d="M3 3l18 18"/>
+              </svg>
+            </button>
+          </div>
         </div>
+        <label class="form-check session-remember">
+          <%= form.check_box :remember_me, checked: false, autocomplete: "off" %>
+          <span><%= t("auth.sessions.remember_me") %></span>
+        </label>
       </fieldset>
       <div class="form-actions">
         <%= link_to t("auth.sessions.forgot_password"), new_password_path, class: "button button--ghost" %>

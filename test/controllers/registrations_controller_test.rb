@@ -32,6 +32,9 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
     assert_equal RegistrationsController::TERMS_VERSION, user.accepted_terms_version
     assert_equal RegistrationsController::PRIVACY_VERSION, user.accepted_privacy_version
     assert cookies[:session_id]
+    cookie = Array(response.headers["set-cookie"]).find { |header| header.start_with?("session_id=") }
+    assert cookie
+    assert_no_match(/;\s*(expires|max-age)=/i, cookie)
   end
 
   test "does not create partial records without legal acceptance" do

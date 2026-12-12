@@ -119,15 +119,16 @@ class TwoFactorAuthenticationsController < ApplicationController
   def reject_revoked_session
     session.delete(:two_factor_setup)
     Current.session = nil
-    cookies.delete(:session_id)
+    clear_session_cookie
     locale = params[:locale].presence_in(I18n.available_locales.map(&:to_s)) || I18n.default_locale
     I18n.with_locale(locale) { request_authentication }
   end
 
   def rotate_session!(revoke_all:, verified:)
     user = current_user
+    remember_me = session[:remembered_session_id] == Current.session.id
     revoke_all ? user.sessions.destroy_all : Current.session.destroy!
-    start_new_session_for(user)
+    start_new_session_for(user, remember_me:)
     Current.session.mark_two_factor_verified! if verified
   end
 

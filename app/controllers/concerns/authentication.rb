@@ -45,13 +45,13 @@ module Authentication
 
       resumed_session = Session.includes(:user).find_by(id: session_id)
       unless resumed_session
-        cookies.delete(:session_id)
+        clear_session_cookie
         return
       end
 
       if resumed_session.expired? || !session_user_available?(resumed_session.user)
         resumed_session.destroy!
-        cookies.delete(:session_id)
+        clear_session_cookie
         return
       end
 
@@ -74,12 +74,15 @@ module Authentication
       url_from(session.delete(:return_to_after_authenticating)) || (current_user.system_admin? ? admin_users_path : dashboard_path)
     end
 
-    def start_new_session_for(user)
-      user.sessions.create!(user_agent: request.user_agent, ip_address: request.remote_ip).tap do |session|
-        Current.session = session
+    def start_new_session_for(user, remember_me: false)
+      user.sessions.create!(user_agent: request.user_agent, ip_address: request.remote_ip).tap do |login|
+        Current.session = login
+        # Carry the choice through MFA rotation only for this specific sign-in.
+        session.delete(:remembered_session_id)
+        session[:remembered_session_id] = login.id if remember_me && !user.system_admin?
         cookies.signed[:session_id] = {
-          value: session.id,
-          expires: session.expires_at,
+          value: login.id,
+          expires: (login.expires_at if user.system_admin? || remember_me),
           httponly: true,
           same_site: :lax,
           secure: Rails.env.production?
@@ -87,7 +90,7 @@ module Authentication
       end
     end
 
-    def start_password_session_for(user, password:, admin: false)
+    def start_password_session_for(user, password:, admin: false, remember_me: false)
       return unless user
 
       authenticated_email = user.email_address
@@ -98,12 +101,17 @@ module Authentication
         next if admin && !user.system_admin?
         next unless user.authenticate(password.to_s)
 
-        start_new_session_for(user)
+        start_new_session_for(user, remember_me:)
       end
     end
 
     def terminate_session
       Current.session.destroy
+      clear_session_cookie
+    end
+
+    def clear_session_cookie
+      session.delete(:remembered_session_id)
       cookies.delete(:session_id)
     end
 

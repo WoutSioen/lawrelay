@@ -168,7 +168,7 @@ de:
         current_use:
           heading: "1. Was derzeit verwendet wird"
           paragraphs:
-            - "Erforderliche signierte Sitzungs- und Formularsicherheitscookies halten Sie angemeldet und schützen Formulare vor gefälschten Anfragen. Eine Anmeldungssitzung dauert höchstens 30 Tage und endet früher bei Abmeldung, Passwortzurücksetzung oder Sitzungswiderruf. Für anonyme Besucher außerhalb Belgiens verwendet die Sicherheitsprüfung ein signiertes Prüfungs-Cookie für 24 Stunden und ein Rückkehrpfad-Cookie für höchstens 10 Minuten. Das Präferenzcookie für Statistiken speichert Ihre Einstellung 180 Tage. Ein separates Hinweis-Cookie merkt sich 180 Tage, dass der Informationsbanner geschlossen wurde. Umami selbst verwendet keine Cookies."
+            - "Erforderliche signierte Sitzungs- und Formularsicherheitscookies halten Sie angemeldet und schützen Formulare vor gefälschten Anfragen. Das Anmelde-Cookie gilt standardmäßig für die aktuelle Browsersitzung. Wenn Sie „Angemeldet bleiben“ wählen, gilt es auf diesem Gerät bis zu 30 Tage. Bei Abmeldung, Zurücksetzen des Passworts oder Widerruf endet die Sitzung früher. Für anonyme Besucher außerhalb Belgiens verwendet die Sicherheitsprüfung ein signiertes Prüfungs-Cookie für 24 Stunden und ein Rückkehrpfad-Cookie für höchstens 10 Minuten. Das Präferenzcookie für Statistiken speichert Ihre Einstellung 180 Tage. Ein separates Hinweis-Cookie merkt sich 180 Tage, dass der Informationsbanner geschlossen wurde. Umami selbst verwendet keine Cookies."
             - "Ein geschlossener Installationshinweis bleibt auf diesem Gerät 30 Tage ausgeblendet."
         no_tracking:
           heading: "2. Analysen öffentlicher Seiten"
