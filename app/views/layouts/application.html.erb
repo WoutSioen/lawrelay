@@ -85,13 +85,13 @@
         <% end %>
       </div>
     <% end %>
+    <%= render "shared/analytics_preference" if umami_analytics_preferences_available? %>
     <main id="main-content" tabindex="-1">
       <% if controller_path.start_with?("admin/") && current_user&.system_admin? && Current.session&.admin_mfa_verified? %>
         <%= render "admin/shared/navigation" %>
       <% end %>
       <%= yield %>
     </main>
-    <%= render "shared/analytics_preference" if umami_analytics_preferences_available? %>
     <%= render "pwa/install_banner" if pwa_available? %>
     <%= render(admin_host? ? "admin/shared/footer" : "shared/footer") %>
   </body>

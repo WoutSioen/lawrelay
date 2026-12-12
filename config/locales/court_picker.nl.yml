@@ -2,7 +2,9 @@ nl:
   court_picker:
     placeholder: "Zoek een rechtbank of plaats"
     hint: "Niet in de lijst? Kies Andere."
-    result_count: "%{number} resultaten"
+    result_count:
+      one: "%{count} resultaat"
+      other: "%{count} resultaten"
     no_results: "Geen resultaat. Kies Andere om een locatie in te vullen."
     other: "Andere"
     other_label: "Andere rechtbank of instantie"

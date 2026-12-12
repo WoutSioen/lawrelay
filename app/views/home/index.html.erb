@@ -46,9 +46,16 @@
 
 <section class="opportunities-section" id="assignments">
   <div class="shell">
-    <div class="section-heading opportunities-heading"><h2><%= t("marketing.home.opportunities.eyebrow") %></h2><%= link_to assignments_path, class: "text-link text-link-dark" do %><span><%= t("marketing.home.opportunities.all") %></span><span aria-hidden="true">↗</span><% end %></div>
+    <div class="section-heading opportunities-heading">
+      <h2><%= t("marketing.home.opportunities.eyebrow") %></h2>
+      <%= link_to assignments_path, class: "text-link text-link-light" do %>
+        <span><%= authenticated? ? t("marketing.home.opportunities.all") : t("auth.sessions.submit") %></span><span aria-hidden="true">↗</span>
+      <% end %>
+    </div>
     <div class="opportunity-grid">
-      <% if @featured_assignments.present? %>
+      <% if !@can_view_assignments %>
+        <p class="opportunities-access"><%= t("marketing.home.opportunities.demo_caption") %></p>
+      <% elsif @featured_assignments.present? %>
         <% @featured_assignments.each do |assignment| %>
           <%= link_to assignment_path(assignment), class: "opportunity-card" do %>
             <div class="opportunity-meta"><span class="tag <%= assignment.kind == "court_replacement" ? "tag-coral" : "tag-mint" %>"><%= assignment.kind_label %></span><span><%= assignment.starts_at ? l(assignment.starts_at, format: :short) : t("marketing.home.opportunities.by_arrangement") %></span></div>
@@ -59,7 +66,6 @@
         <div class="empty-opportunities"><h3><%= t("marketing.home.opportunities.empty_heading") %></h3><p><%= t("marketing.home.opportunities.empty_body") %></p><%= link_to t("marketing.actions.post_assignment"), new_assignment_path, class: "text-link text-link-light" %></div>
       <% end %>
     </div>
-    <p class="demo-caption"><%= t("marketing.home.opportunities.demo_caption") %></p>
   </div>
 </section>
 

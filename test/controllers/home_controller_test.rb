@@ -4,6 +4,33 @@ require_relative "../support/marketplace_test_factory"
 class HomeControllerTest < ActionDispatch::IntegrationTest
   include MarketplaceTestFactory
 
+  test "guests and unverified members see an access explanation instead of an empty marketplace" do
+    owner = create_marketplace_account(prefix: "home-private")
+    assignment = create_assignment_for(owner, title: "Not available without verification")
+    pending = create_marketplace_account(prefix: "home-pending", verified: false)
+
+    [ nil, pending.user ].each do |user|
+      sign_in_as(user) if user
+      %i[nl fr de en].each do |locale|
+        get root_path(locale:)
+
+        assert_response :success
+        assert_select "#assignments .opportunities-access", text: I18n.t("marketing.home.opportunities.demo_caption", locale:)
+        assert_select "#assignments a[href=?]", assignments_path(locale:), count: 1
+        assert_select ".empty-opportunities, .opportunity-card", count: 0
+        assert_not_includes response.body, assignment.title
+      end
+    end
+  end
+
+  test "verified members see the actual empty state when no assignments are open" do
+    sign_in_as(create_marketplace_account(prefix: "home-empty").user)
+    get root_path(locale: :nl)
+    assert_response :success
+    assert_select ".empty-opportunities h3", text: I18n.t("marketing.home.opportunities.empty_heading", locale: :nl)
+    assert_select ".opportunities-access", count: 0
+  end
+
   test "real assignment details stay hidden until the member completes two factor authentication" do
     account = create_marketplace_account(prefix: "home-mfa")
     assignment = create_assignment_for(account, title: "Private hearing behind the second factor")
@@ -17,6 +44,8 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
       assert_response :success
       assert_not_includes response.body, assignment.title
       assert_select "a.opportunity-card", count: 0
+      assert_select ".opportunities-access", count: 1
+      assert_select ".empty-opportunities", count: 0
     end
 
     post verify_two_factor_authentication_path(locale: :en), params: { recovery_code: recovery_codes.first }

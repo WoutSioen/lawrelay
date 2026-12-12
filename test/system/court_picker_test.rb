@@ -39,6 +39,7 @@ class CourtPickerTest < ApplicationSystemTestCase
 
     expected = "Enterprise court Antwerp — division Mechelen"
     assert_selector "#assignment-court-options [role='option']:not([data-other])", count: 1, text: expected
+    assert_selector "#assignment-court-status", exact_text: "1 result"
     find("#assignment-court-options [role='option']", text: expected).click
     assert_field "assignment_court", with: expected
     assert_field "assignment_city", with: "Mechelen", visible: :all
@@ -59,6 +60,19 @@ class CourtPickerTest < ApplicationSystemTestCase
     fill_in "assignment_court", with: "Politierechtbank Brussel (Nederlandstalig)"
     assert_field "assignment_city", with: "Brussels", visible: :all
     assert_no_selector "#assignment_city", visible: :visible
+  end
+
+  test "an exact Andere query comes before substring matches without hiding courts" do
+    visit new_assignment_path(locale: :nl)
+    field = find("#assignment_court")
+    field.set("ander")
+    assert_selector "#assignment-court-options [data-other]:last-child"
+    field.set("  ANDERE  ")
+    assert_selector "#assignment-court-options [data-other]:first-child", exact_text: "Andere"
+    assert_selector "#assignment-court-options [role='option']:not([data-other])", minimum: 1
+    field.send_keys(:enter)
+    assert_field "assignment_court_other", disabled: false
+    assert_field "assignment_city", disabled: false
   end
 
   test "a shared historical court name requires choosing its hearing building" do
@@ -171,6 +185,7 @@ class CourtPickerTest < ApplicationSystemTestCase
       fill_in "assignment_court", with: "police bruxelles"
       options = all("#assignment-court-options [role='option']:not([data-other])")
       assert_equal 2, options.size
+      assert_selector "#assignment-court-status", exact_text: I18n.t("court_picker.result_count", locale:, count: 2)
       assert options.all? { |option| option.text.include?(I18n.t("court_picker.types.police", locale:)) }
       if locale == :nl
         page.execute_script("document.querySelector('#assignment_court').scrollIntoView({block: 'center', behavior: 'instant'})")
@@ -182,8 +197,10 @@ class CourtPickerTest < ApplicationSystemTestCase
       page.save_screenshot(Rails.root.join("tmp/screenshots/court-picker-selected-nl-320.png").to_s) if locale == :nl
       assert_operator page.evaluate_script("document.documentElement.scrollWidth"), :<=, 320
       assert_no_text(/translation missing/i)
-      find("#assignment_court").click
-      find("#assignment-court-options [data-other='true']").click
+      fill_in "assignment_court", with: I18n.t("court_picker.other", locale:)
+      assert_selector "#assignment-court-options [data-other='true']:first-child"
+      assert_no_text I18n.t("court_picker.no_results", locale:)
+      find("#assignment_court").send_keys(:arrow_down, :enter)
       assert_field I18n.t("court_picker.other_label", locale:)
       assert_field "assignment_city"
       assert_selector "#assignment_court_other[required]"

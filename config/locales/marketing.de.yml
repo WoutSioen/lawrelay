@@ -22,6 +22,7 @@ de:
       questions: Fragen
       dashboard: "Übersicht"
       open_menu: Menü öffnen
+      close_menu: Menü schließen
     footer:
       intro: "Vertretungen und Aufträge unter Anwälten."
       platform: Plattform

@@ -12,6 +12,16 @@ class AssignmentLocalScheduleTest < ActionDispatch::IntegrationTest
       content_rules_accepted: "1" }
   end
 
+  test "all four locales offer a future time shortcut instead of the current minute" do
+    { nl: "Over 15 min", fr: "Dans 15 min", de: "In 15 Min.", en: "In 15 min" }.each do |locale, label|
+      get new_assignment_path(locale:)
+
+      assert_response :success
+      assert_select ".assignment-datetime__shortcuts button[data-action='assignment-datetime#inFifteenMinutes']", text: label, count: 4
+      assert_select ".assignment-datetime__shortcuts button[data-action='assignment-datetime#now']", count: 0
+    end
+  end
+
   test "typed schedule is interpreted as Brussels local time" do
     travel_to Time.zone.local(2026, 6, 1, 9) do
       assert_difference "Assignment.count", 1 do

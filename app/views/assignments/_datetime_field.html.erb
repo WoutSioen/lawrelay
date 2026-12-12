@@ -21,9 +21,9 @@
       <div class="assignment-datetime__days" data-assignment-datetime-target="days" data-action="click->assignment-datetime#choose"></div>
       <div class="assignment-datetime__shortcuts">
         <%= button_tag t("marketplace.form.datetime_today"), type: :button, data: { action: "assignment-datetime#today" } %>
-        <%= button_tag t("marketplace.form.datetime_now"), type: :button, data: { action: "assignment-datetime#now" } %>
+        <%= button_tag t("marketplace.form.datetime_in_15_minutes"), type: :button, data: { action: "assignment-datetime#inFifteenMinutes", assignment_datetime_target: "shortcut" } %>
       </div>
-      <div class="assignment-datetime__time-fields">
+      <div class="assignment-datetime__time-fields" data-action="change->assignment-datetime#checkTime">
         <div class="field-group">
           <%= label_tag "#{id}-hour", t("marketplace.form.datetime_hour") %>
           <%= select_tag nil, options_for_select((0..23).map { |hour| "%02d" % hour }), id: "#{id}-hour", data: { assignment_datetime_target: "hour" } %>
@@ -33,6 +33,7 @@
           <%= select_tag nil, options_for_select((0..59).map { |minute| "%02d" % minute }), id: "#{id}-minute", data: { assignment_datetime_target: "minute" } %>
         </div>
       </div>
+      <small role="status" data-assignment-datetime-target="expired" hidden><%= t("marketplace.form.datetime_future") %></small>
       <%= button_tag t("marketplace.form.datetime_apply"), type: :button, class: "button button--dark", disabled: true, data: { action: "assignment-datetime#apply", assignment_datetime_target: "apply" } %>
     </div>
   </div>

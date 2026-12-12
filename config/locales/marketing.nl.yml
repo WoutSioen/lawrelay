@@ -22,6 +22,7 @@ nl:
       questions: Vragen
       dashboard: "Overzicht"
       open_menu: Menu openen
+      close_menu: Menu sluiten
     footer:
       intro: "Zittingsvervanging regelen en opdrachten uitbesteden."
       platform: Platform

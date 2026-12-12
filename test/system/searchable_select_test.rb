@@ -36,6 +36,7 @@ class SearchableSelectTest < ApplicationSystemTestCase
     field = find("#assignment_practice_area-search")
     field.set("ployment")
     assert_selector "#assignment_practice_area-options [role='option']", count: 1, exact_text: "Employment law"
+    assert_selector "#assignment_practice_area-results", exact_text: "1 option"
     field.send_keys(:arrow_down, :enter)
     assert_native_value "assignment_practice_area", "Employment law"
     field.click
@@ -92,7 +93,15 @@ class SearchableSelectTest < ApplicationSystemTestCase
     %i[nl fr de en].each do |locale|
       visit new_assignment_path(locale:)
       assert_no_selector "#assignment_practice_area_other"
-      choose_searchable_option("assignment_practice_area", value: Assignment::OTHER_CHOICE)
+      field = find("#assignment_practice_area-search")
+      field.click
+      count = all("#assignment_practice_area-options [role='option']", minimum: 2).size
+      assert_selector "#assignment_practice_area-results", exact_text: I18n.t("searchable_select.results", locale:, count:)
+      field.set("zzzzzz")
+      assert_selector "#assignment_practice_area-results", exact_text: I18n.t("searchable_select.empty", locale:)
+      field.set(I18n.t("marketplace.practice_areas.other", locale:))
+      assert_selector "#assignment_practice_area-results", exact_text: I18n.t("searchable_select.results", locale:, count: 1)
+      field.send_keys(:arrow_down, :enter)
       assert_field I18n.t("assignment_other.practice_area", locale:), disabled: false
       assert_selector "#assignment_practice_area_other[required]"
       choice = I18n.t("marketplace.practice_areas", locale:).except(:other).values.first

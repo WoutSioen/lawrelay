@@ -2,7 +2,9 @@ en:
   court_picker:
     placeholder: "Search a court or place"
     hint: "Not listed? Choose Other."
-    result_count: "%{number} results"
+    result_count:
+      one: "%{count} result"
+      other: "%{count} results"
     no_results: "No results. Choose Other to enter a venue."
     other: "Other"
     other_label: "Other court or venue"

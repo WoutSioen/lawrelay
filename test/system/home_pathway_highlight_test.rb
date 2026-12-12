@@ -17,6 +17,31 @@ class HomePathwayHighlightTest < ApplicationSystemTestCase
     page.driver.quit
   end
 
+  test "the first visit notice leaves both homepage links visible and tappable on a small phone" do
+    page.driver.browser.execute_cdp("Emulation.setDeviceMetricsOverride", width: 320, height: 640, deviceScaleFactor: 1, mobile: true)
+    %i[nl fr de en].each do |locale|
+      visit root_path(locale:)
+      # Use the production notice without enabling analytics in test.
+      markup = I18n.with_locale(locale) { ApplicationController.render(partial: "shared/analytics_preference") }
+      page.execute_script(<<~JS, markup)
+        document.querySelector("main").insertAdjacentHTML("beforebegin", arguments[0])
+        document.querySelector("[data-analytics-preference-panel]").hidden = false
+      JS
+      assert_selector "[data-analytics-preference-panel]"
+      assert_selector ".hero-actions a", count: 2
+      assert page.evaluate_async_script(<<~JS), "Homepage buttons overlap the notice in #{locale}"
+        const done = arguments[0]
+        document.fonts.ready.then(() => {
+          const notice = document.querySelector("[data-analytics-preference-panel]").getBoundingClientRect()
+          done(notice.bottom <= innerHeight && [...document.querySelectorAll(".hero-actions a")].every(link => {
+            const rect = link.getBoundingClientRect()
+            return rect.bottom < notice.top && link.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2))
+          }))
+        })
+      JS
+    end
+  end
+
   test "hero hover highlights only the corresponding destination despite a previous hash" do
     visit root_path(locale: :en, anchor: IDS.last)
     assert_mouse_capabilities

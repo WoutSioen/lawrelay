@@ -3,7 +3,7 @@ import { Controller } from "@hotwired/stimulus"
 // The native select remains the only submitted control and the no-JS fallback.
 export default class extends Controller {
   static targets = ["source"]
-  static values = { placeholder: String, empty: String, choose: String, count: String }
+  static values = { placeholder: String, empty: String, choose: String, count: Object }
 
   connect() {
     this.source = this.sourceTarget
@@ -190,7 +190,8 @@ export default class extends Controller {
       return item
     }))
     this.list.hidden = this.matches.length === 0
-    this.status.textContent = this.matches.length ? this.countValue.replace("%{count}", this.matches.length) : this.emptyValue
+    const template = this.matches.length === 1 ? this.countValue.one : this.countValue.other
+    this.status.textContent = this.matches.length ? template.replace("%{count}", this.matches.length) : this.emptyValue
     this.status.classList.toggle("is-empty", this.matches.length === 0)
     this.status.hidden = false
     this.input.setAttribute("aria-expanded", String(this.matches.length > 0))

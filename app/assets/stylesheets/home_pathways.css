@@ -1,3 +1,37 @@
+.opportunities-access {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--paper);
+}
+
+/* Leave room for the first-visit notice below both links on small phones. */
+@media (max-width: 760px) and (max-height: 800px) {
+  .hero-grid { padding-top: 1.5rem; }
+  .hero-copy h1 {
+    margin: 0 0 .85rem;
+    font-size: clamp(2.15rem, 9.5vw, 2.85rem);
+    text-wrap: balance;
+  }
+  .hero-lede {
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  .hero-actions {
+    margin-top: 1rem;
+    gap: .75rem;
+  }
+}
+
+/* On shorter screens, let the notice scroll away with the page. Explicitly
+   opened preferences still appear above the footer that triggered them. */
+@media (max-height: 639px) {
+  .analytics-preference:has(.analytics-preference__actions[hidden]) {
+    position: static;
+    transform: none;
+    margin: .75rem auto;
+  }
+}
+
 /* Keep fragment scrolling separate from focus on the actionable card. */
 .pathway-destination {
   display: flex;

@@ -22,6 +22,7 @@ fr:
       questions: Questions
       dashboard: "Tableau de bord"
       open_menu: Ouvrir le menu
+      close_menu: Fermer le menu
     footer:
       intro: "Des remplacements et des missions entre avocats."
       platform: Plateforme
@@ -39,7 +40,7 @@ fr:
       hero:
         heading_before: Besoin d'un confrère
         heading_middle: pour une
-        heading_emphasis: audience ?
+        heading_emphasis: "audience ?"
         lede: "Organisez un remplacement d’audience ou confiez une mission juridique."
         note: "Bêta open source."
       product:

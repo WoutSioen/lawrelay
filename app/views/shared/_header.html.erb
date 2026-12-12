@@ -44,7 +44,9 @@
         <%= link_to t("auth.sessions.submit"), new_session_path, class: "header-login" %>
         <%= link_to t("auth.sessions.create_account"), new_registration_path, class: "button button-small button-dark" %>
       <% end %>
-      <button class="menu-toggle" type="button" aria-label="<%= t("marketing.header.open_menu") %>" aria-controls="primary-navigation" aria-expanded="false" data-mobile-nav-target="button" data-action="mobile-nav#toggle">
+      <button class="menu-toggle" type="button" aria-label="<%= t("marketing.header.open_menu") %>" aria-controls="primary-navigation" aria-expanded="false"
+              data-open-label="<%= t("marketing.header.open_menu") %>" data-close-label="<%= t("marketing.header.close_menu") %>"
+              data-mobile-nav-target="button" data-action="mobile-nav#toggle">
         <span></span><span></span>
       </button>
     </div>

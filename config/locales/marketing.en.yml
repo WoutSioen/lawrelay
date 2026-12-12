@@ -22,6 +22,7 @@ en:
       questions: Questions
       dashboard: "Dashboard"
       open_menu: Open menu
+      close_menu: Close menu
     footer:
       intro: "Court cover and legal work between lawyers."
       platform: Platform

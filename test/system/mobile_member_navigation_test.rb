@@ -30,8 +30,14 @@ class MobileMemberNavigationTest < ApplicationSystemTestCase
         assert_equal width, page.evaluate_script("window.innerWidth")
         assert_no_selector ".header-login[href='#{settings_path(locale:)}']"
 
-        find(".menu-toggle").click
+        open_label = I18n.t("marketing.header.open_menu", locale:)
+        close_label = I18n.t("marketing.header.close_menu", locale:)
+        find(".menu-toggle[aria-label='#{open_label}']").click
         assert_selector "#primary-navigation.is-open"
+        assert_selector ".menu-toggle[aria-expanded='true'][aria-label='#{close_label}']"
+        page.send_keys(:escape)
+        assert_selector ".menu-toggle[aria-expanded='false'][aria-label='#{open_label}']:focus"
+        find(".menu-toggle[aria-label='#{open_label}']").click
         within("#primary-navigation") do
           click_link I18n.t("settings.heading", locale:), exact: true
         end

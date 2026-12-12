@@ -2,20 +2,26 @@ import { Controller } from "@hotwired/stimulus"
 
 const DATE_PREFIX = /^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s|$)/
 const TIME_SUFFIX = /(?:^|\s)(\d{1,2}:\d{0,2})\s*$/
+const FIFTEEN_MINUTES = 15 * 60 * 1000
 const BRUSSELS_CLOCK = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Europe/Brussels", year: "numeric", month: "2-digit", day: "2-digit",
   hour: "2-digit", minute: "2-digit", hourCycle: "h23"
 })
 
-function brusselsTime() {
+function brusselsTime(timestamp = Date.now()) {
   const { year, month, day, hour, minute } = Object.fromEntries(
-    BRUSSELS_CLOCK.formatToParts().map(({ type, value }) => [type, value])
+    BRUSSELS_CLOCK.formatToParts(timestamp).map(({ type, value }) => [type, value])
   )
   return { date: new Date(`${year}-${month}-${day}T00:00:00Z`), hour, minute }
 }
 
+// Rails interprets a repeated Brussels clock time as its first occurrence.
+function repeatedHour(timestamp) {
+  return brusselsTime(timestamp).hour === brusselsTime(timestamp - 60 * 60 * 1000).hour
+}
+
 export default class extends Controller {
-  static targets = ["input", "toggle", "picker", "month", "days", "hour", "minute", "apply"]
+  static targets = ["input", "toggle", "picker", "month", "days", "hour", "minute", "apply", "expired", "shortcut"]
 
   connect() {
     if (!this.pickerTarget.showPopover) return
@@ -45,10 +51,10 @@ export default class extends Controller {
         this.selectedDay = selected
       }
     }
-    this.applyTarget.disabled = !this.selectedDay
     const [hour = "", minute = ""] = this.inputTarget.value.match(TIME_SUFFIX)?.[1].split(":") || []
     this.hourTarget.selectedIndex = Number(hour) < 24 ? Number(hour) : 0
     this.minuteTarget.selectedIndex = Number(minute) < 60 ? Number(minute) : 0
+    this.checkTime()
     this.showMonth(this.selectedDay || today)
   }
 
@@ -65,8 +71,8 @@ export default class extends Controller {
     this.selectShortcutDate(brusselsTime().date)
   }
 
-  now() {
-    const { date, hour, minute } = brusselsTime()
+  inFifteenMinutes() {
+    const { date, hour, minute } = brusselsTime(Date.now() + FIFTEEN_MINUTES)
     this.hourTarget.value = hour
     this.minuteTarget.value = minute
     this.selectShortcutDate(date)
@@ -74,7 +80,7 @@ export default class extends Controller {
 
   selectShortcutDate(date) {
     this.selectedDay = date
-    this.applyTarget.disabled = false
+    this.checkTime()
     this.showMonth(date)
   }
 
@@ -118,11 +124,23 @@ export default class extends Controller {
     this.selectedDay = new Date(`${button.dataset.day}T00:00:00Z`)
     this.daysTarget.querySelector('[aria-pressed="true"]')?.setAttribute("aria-pressed", "false")
     button.setAttribute("aria-pressed", "true")
-    this.applyTarget.disabled = false
+    this.checkTime()
+  }
+
+  checkTime() {
+    const now = Date.now()
+    const { date, hour, minute } = brusselsTime(now)
+    const cutoff = hour + (repeatedHour(now) ? "59" : minute)
+    const elapsed = this.selectedDay && (this.selectedDay < date ||
+      (this.selectedDay.getTime() === date.getTime() && this.hourTarget.value + this.minuteTarget.value <= cutoff))
+    this.shortcutTarget.hidden = repeatedHour(now + FIFTEEN_MINUTES)
+    this.expiredTarget.hidden = !elapsed
+    this.applyTarget.disabled = !this.selectedDay || elapsed
   }
 
   apply() {
-    if (!this.selectedDay || this.inputTarget.disabled) return
+    this.checkTime()
+    if (this.applyTarget.disabled || this.inputTarget.disabled) return
 
     const [year, month, day] = this.selectedDay.toISOString().slice(0, 10).split("-")
     const time = `${this.hourTarget.value}:${this.minuteTarget.value}`

@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
   static targets = ["input", "selection", "other", "otherField", "city", "cityField", "list", "status"]
-  static values = { options: Array, count: String, empty: String, other: String, choose: String }
+  static values = { options: Array, count: Object, empty: String, other: String, choose: String }
 
   connect() {
     this.options = this.optionsValue.map((option) => ({ ...option, normalized: this.normalize(option.search) }))
@@ -75,10 +75,12 @@ export default class extends Controller {
   open(event) {
     if (this.inputTarget.disabled) return
     if (event?.type === "focus" && !this.listTarget.hidden) return
-    const query = this.otherSelected ? "" : this.inputTarget.value
-    const words = this.normalize(query).trim().split(/\s+/).filter(Boolean)
+    const query = this.otherSelected ? "" : this.normalize(this.inputTarget.value).trim()
+    const words = query.split(/\s+/).filter(Boolean)
     const courts = this.options.filter((option) => words.every((word) => option.normalized.includes(word)))
-    this.matches = [...courts, { label: this.otherValue, other: true }]
+    const other = { label: this.otherValue, other: true }
+    this.exactOther = query === this.normalize(this.otherValue)
+    this.matches = this.exactOther ? [other, ...courts] : [...courts, other]
     this.active = -1
     this.listTarget.replaceChildren(...this.matches.map((option, index) => {
       const element = document.createElement("li")
@@ -92,7 +94,11 @@ export default class extends Controller {
       return element
     }))
     this.listTarget.hidden = false
-    this.statusTarget.textContent = courts.length ? this.countValue.replace("%{count}", courts.length) : this.emptyValue
+    // The manual fallback is only a search result when explicitly requested.
+    const count = this.exactOther ? this.matches.length : courts.length
+    if (this.exactOther) this.listTarget.scrollTop = 0
+    const template = count === 1 ? this.countValue.one : this.countValue.other
+    this.statusTarget.textContent = count ? template.replace("%{count}", count) : this.emptyValue
     this.statusTarget.hidden = false
     this.inputTarget.setAttribute("aria-expanded", "true")
     this.inputTarget.removeAttribute("aria-activedescendant")
@@ -154,6 +160,7 @@ export default class extends Controller {
     } else if (event.key === "Enter" && !this.listTarget.hidden) {
       event.preventDefault()
       if (this.active >= 0) this.select(this.active)
+      else if (this.exactOther) this.select(0)
       else this.close()
     }
   }

@@ -2,7 +2,9 @@ de:
   court_picker:
     placeholder: "Gericht oder Ort suchen"
     hint: "Nicht in der Liste? Wählen Sie Sonstiges."
-    result_count: "%{number} Ergebnisse"
+    result_count:
+      one: "%{count} Ergebnis"
+      other: "%{count} Ergebnisse"
     no_results: "Kein Ergebnis. Wählen Sie Sonstiges, um einen Ort einzugeben."
     other: "Sonstiges"
     other_label: "Anderes Gericht oder anderer Ort"

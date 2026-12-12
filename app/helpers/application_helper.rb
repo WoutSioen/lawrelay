@@ -32,7 +32,7 @@ module ApplicationHelper
       searchable_select_placeholder_value: t("searchable_select.placeholder"),
       searchable_select_empty_value: t("searchable_select.empty"),
       searchable_select_choose_value: t("searchable_select.choose"),
-      searchable_select_count_value: t("searchable_select.results", number: "%{count}")
+      searchable_select_count_value: t("searchable_select.results")
     }) do
       form.select(method, choices, options, html_options.deep_merge(data: { searchable_select_target: "source" }))
     end

@@ -3,4 +3,6 @@ nl:
     placeholder: "Typ om te zoeken"
     empty: "Geen opties gevonden."
     choose: "Kies een optie uit de lijst."
-    results: "%{number} opties"
+    results:
+      one: "%{count} optie"
+      other: "%{count} opties"

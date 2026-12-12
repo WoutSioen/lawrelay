@@ -7,9 +7,7 @@ export default class extends Controller {
     if (this.menuTarget.classList.contains("is-open")) {
       this.close()
     } else {
-      this.menuTarget.classList.add("is-open")
-      this.buttonTarget.setAttribute("aria-expanded", "true")
-      document.body.classList.add("menu-is-open")
+      this.setExpanded(true)
       // The navigation precedes the trigger in the document. Place keyboard
       // focus inside it so its newly-visible links are reachable immediately.
       this.menuTarget.querySelector("a, button")?.focus()
@@ -18,10 +16,16 @@ export default class extends Controller {
 
   close(event) {
     if (!this.hasMenuTarget || !this.menuTarget.classList.contains("is-open")) return
-    this.menuTarget.classList.remove("is-open")
-    this.buttonTarget.setAttribute("aria-expanded", "false")
-    document.body.classList.remove("menu-is-open")
+    this.setExpanded(false)
     if (event?.key === "Escape") this.buttonTarget.focus()
+  }
+
+  setExpanded(expanded) {
+    const button = this.buttonTarget
+    this.menuTarget.classList.toggle("is-open", expanded)
+    document.body.classList.toggle("menu-is-open", expanded)
+    button.setAttribute("aria-expanded", String(expanded))
+    button.setAttribute("aria-label", expanded ? button.dataset.closeLabel : button.dataset.openLabel)
   }
 
   closeOutside(event) {
