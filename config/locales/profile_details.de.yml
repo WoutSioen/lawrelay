@@ -16,3 +16,7 @@ de:
     driving_distance: "Fahrstrecke"
     directory_title: "Berufliche Angaben"
     experience_title: "Erfahrung"
+    completed:
+      one: "%{count} Auftrag über LawRelay abgeschlossen"
+      other: "%{count} Aufträge über LawRelay abgeschlossen"
+    completion_period: "In den letzten 12 Monaten"

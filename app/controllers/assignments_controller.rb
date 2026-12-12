@@ -28,7 +28,9 @@ class AssignmentsController < ApplicationController
     @owner_view = @assignment.owned_by?(current_user)
     @existing_proposal = @assignment.proposals.find_by(user: current_user)
     @proposal = @existing_proposal || @assignment.proposals.build
-    @proposals = @owner_view ? @assignment.proposals.includes(:user, :firm).order(created_at: :desc) : Proposal.none
+    @proposals = @owner_view ? @assignment.proposals.includes(:firm, user: :lawyer_profile).order(created_at: :desc) : Proposal.none
+    candidate_ids = @owner_view ? @proposals.map(&:user_id) : [ @existing_proposal&.user_id ]
+    @completed_assignment_counts = Proposal.completed_assignment_counts(candidate_ids)
   end
 
   def new

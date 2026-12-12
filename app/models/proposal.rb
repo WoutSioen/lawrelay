@@ -27,6 +27,17 @@ class Proposal < ApplicationRecord
   validate :travel_inclusion_choice_is_valid
   validate :author_account_still_active, on: :create
 
+  # A firm administrator can also close work. Only the original poster's
+  # confirmation counts towards the selected lawyer's experience.
+  def self.completed_assignment_counts(user_ids, at: Time.current)
+    joins(assignment: :audit_events)
+      .where(user_id: user_ids.compact, status: "accepted")
+      .where(assignments: { status: "completed", closed_at: (at - 12.months)..at })
+      .where(audit_events: { action: "assignment.completed" })
+      .where("audit_events.actor_user_id = assignments.creator_user_id")
+      .group(:user_id).distinct.count(:assignment_id)
+  end
+
   def display_name
     user&.full_name.presence || name
   end

@@ -16,3 +16,7 @@ en:
     driving_distance: "Driving distance"
     directory_title: "Professional details"
     experience_title: "Experience"
+    completed:
+      one: "%{count} assignment completed via LawRelay"
+      other: "%{count} assignments completed via LawRelay"
+    completion_period: "In the past 12 months"

@@ -56,6 +56,7 @@ nl:
             - "Professionele identiteit: uw officiële profiel, vermelde naam en e-mailadres en professionele verificatiestatus."
             - "Professionele profielgegevens, waaronder talen en rechtsdomeinen; ook opdracht-, kandidatuur-, aanvaardings-, annulerings- en auditgegevens."
             - "Optioneel kunt u uw jaar van toetreding tot de balie toevoegen. Dit is zichtbaar bij uw voorstellen voor de opdrachtgever. U kunt het in instellingen aanpassen of wissen."
+            - "Bij uw voorstel ziet de opdrachtgever hoeveel opdrachten u de afgelopen 12 maanden via LawRelay hebt uitgevoerd. Een opdracht telt mee als uw voorstel is aanvaard en de oorspronkelijke opdrachtgever de opdracht als voltooid heeft gemarkeerd. We tonen alleen het aantal, en alleen als het hoger is dan nul."
             - "Supportcommunicatie en technische of beveiligingsgegevens, zoals IP-adres, request-ID, apparaatgegevens en beveiligingsgebeurtenissen."
             - "Bij anonieme bezoeken aan openbare pagina's meten we met cookieloze Umami-statistieken paginaweergaven en klikken op de links naar WetWijzer en Praxis bovenaan. We ontvangen een beperkt paginapad, de oorsprong van de verwijzer, taal en gewone browsermetadata. Geen accountgegevens, private pagina's, formulieren, zoekopdrachten of opdrachtdetails."
             - "Voor anonieme bezoekers buiten België gebruikt een lokale beveiligingscontrole het IP-adres om het land te bepalen en bewaart zij kort een verificatierecord."

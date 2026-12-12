@@ -56,6 +56,7 @@ en:
             - "Professional identity: your official directory profile, listed name and email, and professional-verification status."
             - "Professional profile data, including languages and practice areas; also assignment, proposal, acceptance, cancellation, and audit-event data."
             - "You may add your year of admission to the bar. This optional detail is shown to the assignment owner with your proposals. You can edit or clear it in settings."
+            - "Your proposal shows the assignment owner how many assignments you completed via LawRelay in the past 12 months. We only count assignments where your proposal was accepted and the original poster marked the work complete. We hide zero counts and keep the details of those assignments private."
             - "Support correspondence and technical/security data such as IP address, request identifiers, device information, and security events."
             - "For anonymous public visits, cookieless Umami statistics count pageviews and clicks on the LexLibera and Praxis links in the header. We send a limited page path, referrer origin, language and ordinary browser metadata. No account details, private pages, forms, queries or assignment data."
             - "For anonymous visitors outside Belgium, a local security check uses the request IP to determine the country and stores a short-lived verification record."

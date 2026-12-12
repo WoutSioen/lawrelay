@@ -16,3 +16,7 @@ fr:
     driving_distance: "Distance par la route"
     directory_title: "Profil professionnel"
     experience_title: "Expérience"
+    completed:
+      one: "%{count} mission réalisée via LawRelay"
+      other: "%{count} missions réalisées via LawRelay"
+    completion_period: "Au cours des 12 derniers mois"

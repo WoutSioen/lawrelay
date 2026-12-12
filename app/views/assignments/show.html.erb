@@ -61,7 +61,7 @@
                 <header class="candidate-proposal__header"><strong><%= proposal.display_name %></strong><span class="status-pill"><%= t("marketplace.status.#{proposal.display_status}") %></span></header>
                 <p class="candidate-proposal__message"><%= proposal.message %></p>
                 <%= render "proposal_offer", proposal: proposal %>
-                <%= render "proposal_location", proposal: proposal %>
+                <%= render "proposal_location", proposal: proposal, completed_count: @completed_assignment_counts.fetch(proposal.user_id, 0) %>
                 <% if proposal.status == "accepted" && (contact_email = proposal.contact_email).present? %>
                   <p class="contact-card"><%= mail_to contact_email %></p>
                 <% elsif proposal.status == "pending" && @assignment.status == "open" && @assignment.starts_at > Time.current %>
@@ -82,7 +82,7 @@
           <header class="candidate-proposal__header"><span class="status-pill"><%= t("marketplace.status.#{@existing_proposal.display_status}") %></span></header>
           <p class="candidate-proposal__message"><%= @existing_proposal.message %></p>
           <%= render "proposal_offer", proposal: @existing_proposal %>
-          <%= render "proposal_location", proposal: @existing_proposal %>
+          <%= render "proposal_location", proposal: @existing_proposal, completed_count: @completed_assignment_counts.fetch(@existing_proposal.user_id, 0) %>
           <% if @existing_proposal.status == "accepted" %>
             <% if (contact_email = @assignment.creator_user&.marketplace_contact_email).present? %>
               <p class="contact-card"><%= mail_to contact_email %></p>

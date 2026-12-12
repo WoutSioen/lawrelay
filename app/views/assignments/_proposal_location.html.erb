@@ -19,15 +19,23 @@
   <% end %>
 <% end %>
 <% if candidate&.marketplace_verified? && (profile = candidate.lawyer_profile) && (proposal.assignment.owned_by?(current_user) || proposal.owned_by?(current_user)) %>
-  <% if profile.bar_admission_year.present? %>
+  <% if completed_count.positive? || profile.bar_admission_year.present? %>
     <section class="candidate-profile" aria-label="<%= t("proposal_details.experience_title") %>">
-      <header class="candidate-profile__header">
-        <h3 class="candidate-details__heading"><%= t("proposal_details.experience_title") %></h3>
-        <span class="candidate-profile__note"><%= t("settings.preferences.self_reported") %></span>
-      </header>
-      <dl>
-        <div><dt><%= t("settings.profile.bar_admission_year") %></dt><dd><strong><%= profile.bar_admission_year %></strong></dd></div>
-      </dl>
+      <h3 class="candidate-details__heading"><%= t("proposal_details.experience_title") %></h3>
+      <% if completed_count.positive? %>
+        <p class="candidate-profile__completed">
+          <strong><%= t("proposal_details.completed", count: completed_count) %></strong>
+          <small><%= t("proposal_details.completion_period") %></small>
+        </p>
+      <% end %>
+      <% if profile.bar_admission_year.present? %>
+        <dl>
+          <div>
+            <dt><%= t("settings.profile.bar_admission_year") %> <span class="candidate-profile__note"><%= t("settings.preferences.self_reported") %></span></dt>
+            <dd><strong><%= profile.bar_admission_year %></strong></dd>
+          </div>
+        </dl>
+      <% end %>
     </section>
   <% end %>
 <% end %>

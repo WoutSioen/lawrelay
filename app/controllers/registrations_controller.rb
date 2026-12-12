@@ -1,6 +1,6 @@
 class RegistrationsController < ApplicationController
   TERMS_VERSION = "2026-11-02-deletion-grace"
-  PRIVACY_VERSION = "2026-11-13-email-preferences"
+  PRIVACY_VERSION = "2026-12-12-completed-assignments"
 
   allow_unauthenticated_access
   rate_limit to: 5, within: 1.hour, only: :create,

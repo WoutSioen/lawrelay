@@ -16,3 +16,7 @@ nl:
     driving_distance: "Rijafstand"
     directory_title: "Beroepsgegevens"
     experience_title: "Ervaring"
+    completed:
+      one: "%{count} opdracht uitgevoerd via LawRelay"
+      other: "%{count} opdrachten uitgevoerd via LawRelay"
+    completion_period: "In de afgelopen 12 maanden"
