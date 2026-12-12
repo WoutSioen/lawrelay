@@ -174,6 +174,7 @@ class EmailAccessReviewTest < ApplicationSystemTestCase
   end
 
   def sign_in_admin
+    page.current_window.resize_to(1400, 1400)
     visit admin_email_reviews_path(locale: :en)
     assert_current_path admin_login_path(locale: :en)
     fill_in "password", with: "password1234"

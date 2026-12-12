@@ -253,6 +253,7 @@ class SearchableSelectTest < ApplicationSystemTestCase
     admin.user.enable_admin_mfa!(ROTP::TOTP.new(secret, issuer: "LawRelay").now)
     admin.user.update!(admin_mfa_last_verified_at: 2.minutes.ago)
     Capybara.reset_sessions!
+    page.current_window.resize_to(1400, 1400)
     visit admin_login_path(locale: :en)
     fill_in "password", with: "password1234"
     find("form.assignment-form input[type='submit']").click
