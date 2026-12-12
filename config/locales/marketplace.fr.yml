@@ -190,6 +190,7 @@ fr:
       new_proposals: "Nouvelles propositions"
       new_proposals_hint: "dans votre aperçu de démonstration"
       next_hearing: "Prochaine audience"
+      completed_by_you: "Missions que vous avez réalisées"
       next_hearing_hint: "selon vos missions"
       your_assignments: "Vos missions"
       recent_posts: "Vos missions"

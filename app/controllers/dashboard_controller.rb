@@ -11,6 +11,7 @@ class DashboardController < ApplicationController
     @next_assignment_at = related_assignments.where(kind: Assignment::KINDS.fetch(:court_replacement))
       .active.upcoming.minimum(:starts_at)
     @proposal_count = current_user.proposals.count
+    @completed_assignment_count = Proposal.completed_assignment_counts([ current_user.id ]).fetch(current_user.id, 0)
     @proposal_total_pages = [ (@proposal_count + PROPOSALS_PER_PAGE - 1) / PROPOSALS_PER_PAGE, 1 ].max
     @proposal_page = (Integer(params[:proposal_page], exception: false) || 1).clamp(1, @proposal_total_pages)
     @recent_proposals = current_user.proposals.includes(:assignment).order(created_at: :desc, id: :desc)

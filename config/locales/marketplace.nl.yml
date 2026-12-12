@@ -190,6 +190,7 @@ nl:
       new_proposals: "Nieuwe voorstellen"
       new_proposals_hint: "in uw demo-overzicht"
       next_hearing: "Volgende zitting"
+      completed_by_you: "Door u uitgevoerde opdrachten"
       next_hearing_hint: "volgens uw opdrachten"
       your_assignments: "Uw opdrachten"
       recent_posts: "Uw opdrachten"

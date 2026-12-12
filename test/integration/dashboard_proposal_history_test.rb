@@ -11,6 +11,52 @@ class DashboardProposalHistoryTest < ActionDispatch::IntegrationTest
     sign_in_as(@candidate.user)
   end
 
+  test "the private dashboard shows zero before the poster confirms completion" do
+    job = create_assignment_for(@owner)
+    create_proposal_for(job, @candidate).award!(actor: @owner.user)
+
+    get dashboard_path(locale: :nl)
+    assert_response :success
+    assert_select ".summary-card--completed strong", text: "0"
+
+    job.reload.complete!(actor: @owner.user)
+    %i[nl fr de en].each do |locale|
+      get dashboard_path(locale:)
+      assert_response :success
+      assert_select ".dashboard-summary .summary-card", count: 4
+      assert_select ".summary-card--completed", count: 1 do
+        assert_select "span", text: I18n.t("marketplace.dashboard.completed_by_you", locale:)
+        assert_select "strong", text: "1"
+        assert_select "small", text: I18n.t("proposal_details.completion_period", locale:)
+      end
+    end
+
+    sign_in_as(@owner.user)
+    get dashboard_path(locale: :en), params: { user_id: @candidate.user.id }
+    assert_select ".summary-card--completed strong", text: "0"
+  end
+
+  test "the count includes earlier proposal pages but excludes old work and other lawyers at the firm" do
+    colleague = create_marketplace_account(prefix: "dashboard-colleague")
+    colleague.user.memberships.create!(firm: @candidate.firm, role: "member")
+    teammate = colleague.with(firm: @candidate.firm)
+
+    [ [ @candidate, 13.months.ago ], [ @candidate, 2.months.ago ], [ teammate, 1.month.ago ] ].each do |lawyer, completed_at|
+      travel_to(completed_at) do
+        job = create_assignment_for(@owner)
+        create_proposal_for(job, lawyer).award!(actor: @owner.user)
+        job.reload.complete!(actor: @owner.user)
+      end
+    end
+    10.times { create_proposal_for(create_assignment_for(@owner), @candidate) }
+
+    [ 1, 2 ].each do |page|
+      get dashboard_path(locale: :en), params: { proposal_page: page }
+      assert_response :success
+      assert_select ".summary-card--completed strong", text: "1"
+    end
+  end
+
   test "proposal history is scoped paginated and counted independently of the visible page" do
     proposals = Array.new(12) do |index|
       assignment = create_assignment_for(@owner, title: "Own historical offer #{index}")

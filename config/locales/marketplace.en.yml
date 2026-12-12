@@ -190,6 +190,7 @@ en:
       new_proposals: "New proposals"
       new_proposals_hint: "in your demo overview"
       next_hearing: "Next hearing"
+      completed_by_you: "Assignments you completed"
       next_hearing_hint: "from your assignments"
       your_assignments: "Your assignments"
       recent_posts: "Your assignments"
