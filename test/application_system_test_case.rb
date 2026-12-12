@@ -1,7 +1,20 @@
 require "test_helper"
 
+# Chrome 158 rejects Capybara 3.40's wildcard origin during session cleanup.
+# Discard the whole browser session in that case, including storage on other hosts.
+module ChromeSessionReset
+  def reset!
+    super
+  rescue Selenium::WebDriver::Error::InvalidArgumentError => error
+    raise unless error.message.include?("* is not a valid URL")
+
+    quit
+  end
+end
+
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   driven_by :selenium, using: :headless_chrome, screen_size: [ 1400, 1400 ]
+  Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeSessionReset) if Capybara::VERSION == "3.40.0"
 
   # The browser server uses its own connection, so records set up for a system
   # test must be committed before the browser can read them.
