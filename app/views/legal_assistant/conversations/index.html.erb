@@ -1,0 +1,31 @@
+<% content_for :title, "#{t("legal_assistant.title")} — LawRelay" %>
+<div class="dashboard-page shell assistant-page">
+  <div class="dashboard-heading">
+    <div>
+      <h1><%= t("legal_assistant.title") %></h1>
+      <p class="muted-copy"><%= t("legal_assistant.intro") %></p>
+    </div>
+    <%= link_to t("notification_center.back"), dashboard_path, class: "text-link" %>
+  </div>
+
+  <section class="dashboard-panel assistant-panel">
+    <%= render "question_form", url: legal_assistant_conversations_path, label: t("legal_assistant.form.new_question") %>
+    <p class="assistant-disclaimer"><%= t("legal_assistant.disclaimer") %></p>
+  </section>
+
+  <section class="dashboard-panel assistant-panel">
+    <div class="panel-heading"><div><h2><%= t("legal_assistant.history") %></h2></div></div>
+    <% if @conversations.any? %>
+      <div class="compact-list">
+        <% @conversations.each do |conversation| %>
+          <%= link_to legal_assistant_conversation_path(conversation), class: "assistant-history-row" do %>
+            <strong><%= conversation.title %></strong>
+            <time datetime="<%= conversation.updated_at.iso8601 %>"><%= l(conversation.updated_at.in_time_zone("Europe/Brussels"), format: :short) %></time>
+          <% end %>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="muted-copy"><%= t("legal_assistant.empty") %></p>
+    <% end %>
+  </section>
+</div>

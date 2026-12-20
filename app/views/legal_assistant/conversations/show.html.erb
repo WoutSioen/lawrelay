@@ -1,0 +1,46 @@
+<% content_for :title, "#{@conversation.title} — #{t("legal_assistant.title")}" %>
+<% if @conversation.pending? %>
+  <% content_for :head do %><meta http-equiv="refresh" content="4"><% end %>
+<% end %>
+<div class="dashboard-page shell assistant-page">
+  <div class="dashboard-heading">
+    <div>
+      <p class="eyebrow"><%= t("legal_assistant.title") %></p>
+      <h1 class="assistant-title"><%= @conversation.title %></h1>
+    </div>
+    <%= link_to t("legal_assistant.all_conversations"), legal_assistant_conversations_path, class: "text-link" %>
+  </div>
+
+  <ol class="assistant-thread" aria-label="<%= t("legal_assistant.thread") %>">
+    <% @messages.each do |message| %>
+      <li class="assistant-message assistant-message--<%= message.role %>">
+        <span class="assistant-message__author"><%= message.assistant? ? t("legal_assistant.roles.assistant") : t("legal_assistant.roles.user") %></span>
+        <div class="assistant-message__body"><%= simple_format(message.content) %></div>
+      </li>
+    <% end %>
+    <% if @conversation.pending? %>
+      <li class="assistant-message assistant-message--assistant assistant-message--pending" role="status">
+        <span class="assistant-message__author"><%= t("legal_assistant.roles.assistant") %></span>
+        <div class="assistant-message__body"><p><%= t("legal_assistant.pending") %></p></div>
+      </li>
+    <% end %>
+  </ol>
+
+  <% if @conversation.failed? %>
+    <div class="assistant-failure" role="alert">
+      <p><%= t("legal_assistant.failures.#{@conversation.failure_reason.presence_in(%w[refused unavailable]) || "unavailable"}") %></p>
+      <%= button_to t("legal_assistant.retry"), retry_legal_assistant_conversation_path(@conversation), class: "button button--ghost button--small" %>
+    </div>
+  <% end %>
+
+  <% if @conversation.accepts_messages? %>
+    <section class="dashboard-panel assistant-panel">
+      <%= render "question_form", url: legal_assistant_conversation_messages_path(@conversation), label: t("legal_assistant.form.follow_up") %>
+    </section>
+  <% elsif !@conversation.pending? %>
+    <p class="muted-copy"><%= t("legal_assistant.notices.closed") %></p>
+  <% end %>
+
+  <p class="assistant-disclaimer"><%= t("legal_assistant.disclaimer") %></p>
+  <%= button_to t("legal_assistant.delete"), legal_assistant_conversation_path(@conversation), method: :delete, class: "text-link assistant-delete", form: { data: { turbo_confirm: t("legal_assistant.delete_confirm") } } %>
+</div>

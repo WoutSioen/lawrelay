@@ -1,0 +1,31 @@
+de:
+  legal_assistant:
+    title: "Juristischer Assistent"
+    intro: "Stellen Sie eine Frage zum belgischen Recht oder Verfahren. Der Assistent antwortet wie ein erfahrener Kollege und nennt seine Quellen."
+    disclaimer: "Der Assistent ist ein KI-Modell (Claude von Anthropic). Antworten können Fehler enthalten oder veraltet sein: Prüfen Sie Gesetzestexte, Fristen und Rechtsprechung immer selbst, bevor Sie sie verwenden."
+    history: "Frühere Gespräche"
+    empty: "Sie haben noch keine Fragen gestellt."
+    all_conversations: "Alle Gespräche"
+    thread: "Gespräch"
+    pending: "Der Assistent arbeitet an einer Antwort. Diese Seite aktualisiert sich automatisch."
+    retry: "Erneut versuchen"
+    delete: "Gespräch löschen"
+    delete_confirm: "Dieses Gespräch endgültig löschen?"
+    roles:
+      user: "Sie"
+      assistant: "Assistent"
+    form:
+      new_question: "Neue Frage"
+      follow_up: "Folgefrage"
+      placeholder: "Z. B. Innerhalb welcher Frist muss ich gegen ein Urteil des Friedensrichters Berufung einlegen?"
+      secrecy: "Berufsgeheimnis: Nennen Sie keine Namen oder sonstigen Daten, durch die Ihr Mandant oder die Gegenpartei erkennbar ist. Ihre Frage wird zur Erstellung der Antwort an Anthropic gesendet."
+      submit: "Frage stellen"
+    failures:
+      refused: "Der Assistent konnte diese Frage nicht beantworten. Formulieren Sie sie um oder versuchen Sie es erneut."
+      unavailable: "Der Assistent ist vorübergehend nicht verfügbar. Versuchen Sie es später erneut."
+    notices:
+      blank: "Geben Sie zuerst eine Frage ein."
+      too_long: "Ihre Frage ist zu lang (höchstens %{count} Zeichen)."
+      closed: "Dieses Gespräch ist voll. Beginnen Sie für eine weitere Frage ein neues Gespräch."
+      rate_limited: "Sie haben die Höchstzahl an Fragen für diese Stunde erreicht. Versuchen Sie es später erneut."
+      deleted: "Das Gespräch wurde gelöscht."

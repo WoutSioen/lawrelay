@@ -94,6 +94,15 @@ Rails.application.routes.draw do
       resources :privacy_requests, only: %i[index update]
     end
 
+    namespace :legal_assistant, path: "assistant" do
+      resources :conversations, path: "", only: %i[index show create destroy] do
+        resources :messages, only: :create
+        member do
+          post :retry
+        end
+      end
+    end
+
     resources :assignments, only: %i[index show new create] do
       resources :reports, only: %i[new create]
       member do

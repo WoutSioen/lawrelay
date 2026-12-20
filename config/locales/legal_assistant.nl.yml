@@ -1,0 +1,31 @@
+nl:
+  legal_assistant:
+    title: "Juridische assistent"
+    intro: "Stel een vraag over Belgisch recht of procedure. De assistent antwoordt als een ervaren confrater, met verwijzing naar de bronnen."
+    disclaimer: "De assistent is een AI-model (Claude van Anthropic). Antwoorden kunnen fouten bevatten of verouderd zijn: controleer wetteksten, termijnen en rechtspraak altijd zelf vóór je ze gebruikt."
+    history: "Eerdere gesprekken"
+    empty: "Je hebt nog geen vragen gesteld."
+    all_conversations: "Alle gesprekken"
+    thread: "Gesprek"
+    pending: "De assistent werkt aan een antwoord. Deze pagina ververst vanzelf."
+    retry: "Opnieuw proberen"
+    delete: "Gesprek verwijderen"
+    delete_confirm: "Dit gesprek definitief verwijderen?"
+    roles:
+      user: "Jij"
+      assistant: "Assistent"
+    form:
+      new_question: "Nieuwe vraag"
+      follow_up: "Vervolgvraag"
+      placeholder: "Bv. Binnen welke termijn moet ik hoger beroep instellen tegen een vonnis van de vrederechter?"
+      secrecy: "Beroepsgeheim: vermeld geen namen of andere gegevens waarmee je cliënt of de tegenpartij herkenbaar is. Je vraag wordt naar Anthropic verstuurd om het antwoord te maken."
+      submit: "Vraag stellen"
+    failures:
+      refused: "De assistent kon deze vraag niet beantwoorden. Herformuleer ze of probeer het opnieuw."
+      unavailable: "De assistent is tijdelijk niet beschikbaar. Probeer het straks opnieuw."
+    notices:
+      blank: "Typ eerst een vraag."
+      too_long: "Je vraag is te lang (maximaal %{count} tekens)."
+      closed: "Dit gesprek is vol. Begin een nieuw gesprek voor een volgende vraag."
+      rate_limited: "Je hebt het maximumaantal vragen voor dit uur bereikt. Probeer het later opnieuw."
+      deleted: "Het gesprek is verwijderd."
