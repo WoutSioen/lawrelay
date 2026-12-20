@@ -9,6 +9,7 @@
 }
 
 .assistant-panel {
+  min-height: 0;
   margin-top: 1.5rem;
 }
 
@@ -113,6 +114,9 @@
 
 .assistant-delete {
   margin-top: 1.5rem;
-  border: 0;
+  border-top: 0;
+  border-right: 0;
+  border-left: 0;
   background: none;
+  padding: 0 0 .14rem;
 }
