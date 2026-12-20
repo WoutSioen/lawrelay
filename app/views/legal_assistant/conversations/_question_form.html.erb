@@ -1,0 +1,6 @@
+<%= form_with url: url, scope: :message, class: "assistant-form" do |form| %>
+  <%= form.label :content, label, class: "assistant-form__label" %>
+  <%= form.text_area :content, rows: 5, required: true, maxlength: LegalAssistant::Message::MAX_QUESTION_LENGTH, placeholder: t("legal_assistant.form.placeholder"), aria: { describedby: "assistant-secrecy" } %>
+  <p class="assistant-form__hint" id="assistant-secrecy"><%= t("legal_assistant.form.secrecy") %></p>
+  <div class="form-actions"><%= form.submit t("legal_assistant.form.submit"), class: "button button--dark" %></div>
+<% end %>

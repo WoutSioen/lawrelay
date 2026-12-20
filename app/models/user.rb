@@ -32,6 +32,7 @@ class User < ApplicationRecord
   has_many :created_assignments, class_name: "Assignment", foreign_key: :creator_user_id, inverse_of: :creator_user, dependent: :restrict_with_error
   has_many :proposals, dependent: :restrict_with_error
   has_many :notifications, dependent: :destroy
+  has_many :legal_assistant_conversations, class_name: "LegalAssistant::Conversation", dependent: :destroy
   has_many :privacy_requests, dependent: :restrict_with_error
   has_many :account_deletion_requests, dependent: :destroy
   belongs_to :deletion_request, class_name: "AccountDeletionRequest", optional: true

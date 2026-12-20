@@ -1,0 +1,31 @@
+fr:
+  legal_assistant:
+    title: "Assistant juridique"
+    intro: "Posez une question de droit ou de procédure belge. L'assistant répond comme un confrère expérimenté, en citant ses sources."
+    disclaimer: "L'assistant est un modèle d'IA (Claude d'Anthropic). Ses réponses peuvent contenir des erreurs ou être dépassées : vérifiez toujours vous-même les textes légaux, les délais et la jurisprudence avant de les utiliser."
+    history: "Conversations précédentes"
+    empty: "Vous n'avez pas encore posé de question."
+    all_conversations: "Toutes les conversations"
+    thread: "Conversation"
+    pending: "L'assistant prépare une réponse. Cette page s'actualise automatiquement."
+    retry: "Réessayer"
+    delete: "Supprimer la conversation"
+    delete_confirm: "Supprimer définitivement cette conversation ?"
+    roles:
+      user: "Vous"
+      assistant: "Assistant"
+    form:
+      new_question: "Nouvelle question"
+      follow_up: "Question complémentaire"
+      placeholder: "Ex. Dans quel délai dois-je interjeter appel d'un jugement du juge de paix ?"
+      secrecy: "Secret professionnel : ne mentionnez ni noms ni autres données permettant d'identifier votre client ou la partie adverse. Votre question est envoyée à Anthropic pour générer la réponse."
+      submit: "Poser la question"
+    failures:
+      refused: "L'assistant n'a pas pu répondre à cette question. Reformulez-la ou réessayez."
+      unavailable: "L'assistant est temporairement indisponible. Réessayez plus tard."
+    notices:
+      blank: "Saisissez d'abord une question."
+      too_long: "Votre question est trop longue (%{count} caractères maximum)."
+      closed: "Cette conversation est complète. Commencez une nouvelle conversation pour une autre question."
+      rate_limited: "Vous avez atteint le nombre maximal de questions pour cette heure. Réessayez plus tard."
+      deleted: "La conversation a été supprimée."

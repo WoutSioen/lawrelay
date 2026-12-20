@@ -43,6 +43,8 @@ module PageAssetsHelper
         %w[assignment_rates dashboard notifications profile_import profile_preferences proposal_location proposal_travel]
       when "notifications"
         %w[notifications]
+      when "legal_assistant/conversations"
+        %w[legal_assistant]
       when "reports", "privacy_requests"
         %w[searchable_select]
       when "billing"

@@ -1,0 +1,31 @@
+en:
+  legal_assistant:
+    title: "Legal assistant"
+    intro: "Ask a question about Belgian law or procedure. The assistant answers like an experienced colleague and cites its sources."
+    disclaimer: "The assistant is an AI model (Claude by Anthropic). Answers can be wrong or out of date: always check statutes, time limits and case law yourself before you rely on them."
+    history: "Earlier conversations"
+    empty: "You have not asked any questions yet."
+    all_conversations: "All conversations"
+    thread: "Conversation"
+    pending: "The assistant is working on an answer. This page refreshes by itself."
+    retry: "Try again"
+    delete: "Delete conversation"
+    delete_confirm: "Delete this conversation permanently?"
+    roles:
+      user: "You"
+      assistant: "Assistant"
+    form:
+      new_question: "New question"
+      follow_up: "Follow-up question"
+      placeholder: "E.g. What is the time limit to appeal a judgment of the justice of the peace?"
+      secrecy: "Professional secrecy: do not include names or other details that identify your client or the opposing party. Your question is sent to Anthropic to produce the answer."
+      submit: "Ask"
+    failures:
+      refused: "The assistant could not answer this question. Rephrase it or try again."
+      unavailable: "The assistant is temporarily unavailable. Please try again later."
+    notices:
+      blank: "Type a question first."
+      too_long: "Your question is too long (at most %{count} characters)."
+      closed: "This conversation is full. Start a new conversation for your next question."
+      rate_limited: "You have reached the maximum number of questions for this hour. Please try again later."
+      deleted: "The conversation has been deleted."

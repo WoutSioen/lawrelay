@@ -34,6 +34,7 @@ class PageAssetsHelperTest < ActionView::TestCase
       "reports" => %w[searchable_select],
       "privacy_requests" => %w[searchable_select],
       "billing" => %w[business_lookup searchable_select],
+      "legal_assistant/conversations" => %w[legal_assistant],
       "admin/users" => %w[admin_users admin_navigation admin_shell searchable_select],
       "admin/mfa" => %w[admin_mfa two_factor],
       "admin/registry_statuses" => %w[registry_status]
@@ -48,7 +49,7 @@ class PageAssetsHelperTest < ActionView::TestCase
 
   test "each stylesheet has an explicit page or shared home" do
     scenarios = [ [ "home", "index" ], [ "pages", "privacy" ], [ "pages", "pricing" ], [ "pages", "court_cover" ] ]
-    scenarios += %w[registrations verification_status sessions account_deletions two_factor_authentications settings assignments dashboard notifications billing admin/users].map { |controller| [ controller, "show" ] }
+    scenarios += %w[registrations verification_status sessions account_deletions two_factor_authentications settings assignments dashboard notifications legal_assistant/conversations billing admin/users].map { |controller| [ controller, "show" ] }
     selected = scenarios.flat_map do |controller, action|
       @page_controller, @page_action = controller, action
       page_stylesheet_names

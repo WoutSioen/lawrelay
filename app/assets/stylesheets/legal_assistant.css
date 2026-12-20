@@ -1,0 +1,122 @@
+.assistant-page .dashboard-heading p.muted-copy {
+  max-width: 40rem;
+  margin: .5rem 0 0;
+}
+
+.assistant-title {
+  overflow-wrap: anywhere;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+
+.assistant-panel {
+  min-height: 0;
+  margin-top: 1.5rem;
+}
+
+.assistant-form {
+  display: grid;
+  gap: .6rem;
+}
+
+.assistant-form__label {
+  color: var(--ink);
+  font-weight: 760;
+}
+
+.assistant-form__hint,
+.assistant-disclaimer {
+  margin: 0;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.assistant-disclaimer {
+  margin-top: 1rem;
+}
+
+.assistant-history-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+  padding: .8rem 0;
+}
+
+.assistant-history-row strong {
+  overflow-wrap: anywhere;
+}
+
+.assistant-history-row time {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.assistant-thread {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assistant-message {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--white);
+  padding: 1rem 1.2rem;
+}
+
+.assistant-message--user {
+  background: var(--paper-deep);
+}
+
+.assistant-message--pending {
+  color: var(--muted);
+}
+
+.assistant-message__author {
+  display: block;
+  margin-bottom: .35rem;
+  color: var(--ink);
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.assistant-message__body {
+  overflow-wrap: anywhere;
+}
+
+.assistant-message__body p {
+  margin: 0 0 .7rem;
+}
+
+.assistant-message__body p:last-child {
+  margin-bottom: 0;
+}
+
+.assistant-failure {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+  border: 1px solid var(--coral-deep);
+  border-radius: 15px;
+  padding: 1rem 1.2rem;
+}
+
+.assistant-failure p {
+  margin: 0;
+}
+
+.assistant-delete {
+  margin-top: 1.5rem;
+  border-top: 0;
+  border-right: 0;
+  border-left: 0;
+  background: none;
+  padding: 0 0 .14rem;
+}

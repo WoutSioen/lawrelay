@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_21_090000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_20_090000) do
   create_table "account_deletion_requests", force: :cascade do |t|
     t.integer "user_id", null: false
     t.integer "privacy_request_id"
@@ -232,6 +232,28 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_21_090000) do
     t.index ["manual_activation_approved_by_user_id"], name: "index_lawyer_profiles_on_manual_activation_approved_by_user_id"
     t.index ["user_id"], name: "index_lawyer_profiles_on_user_id", unique: true
     t.index ["verification_status"], name: "index_lawyer_profiles_on_verification_status"
+  end
+
+  create_table "legal_assistant_conversations", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "title", null: false
+    t.string "status", default: "idle", null: false
+    t.string "failure_reason"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id", "updated_at"], name: "index_legal_assistant_conversations_on_user_id_and_updated_at"
+    t.index ["user_id"], name: "index_legal_assistant_conversations_on_user_id"
+  end
+
+  create_table "legal_assistant_messages", force: :cascade do |t|
+    t.integer "conversation_id", null: false
+    t.string "role", null: false
+    t.text "content", null: false
+    t.json "api_content"
+    t.string "model"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["conversation_id"], name: "index_legal_assistant_messages_on_conversation_id"
   end
 
   create_table "memberships", force: :cascade do |t|
@@ -490,6 +512,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_21_090000) do
   add_foreign_key "lawyer_profiles", "users"
   add_foreign_key "lawyer_profiles", "users", column: "email_reviewed_by_user_id"
   add_foreign_key "lawyer_profiles", "users", column: "manual_activation_approved_by_user_id"
+  add_foreign_key "legal_assistant_conversations", "users", on_delete: :cascade
+  add_foreign_key "legal_assistant_messages", "legal_assistant_conversations", column: "conversation_id", on_delete: :cascade
   add_foreign_key "memberships", "firms"
   add_foreign_key "memberships", "users"
   add_foreign_key "notifications", "users"
